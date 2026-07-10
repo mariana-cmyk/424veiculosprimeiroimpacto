@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-PT" class="h-full bg-neutral-950 text-white">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vitrine G30 - Sucesso 424 Veículos</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            orange: '#FF6600',
+                            darkOrange: '#CC5200',
+                            lightOrange: '#FF8533',
+                            bgDark: '#0D0D0D',
+                            cardDark: '#1A1A1A',
+                            borderDark: '#2D2D2D'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Efeitos 3D das Torres e transições */
+        .tower-gradient-g30 {
+            background: linear-gradient(180deg, #FF8533 0%, #FF6600 50%, #803300 100%);
+            box-shadow: 0 10px 25px rgba(255, 102, 0, 0.4);
+        }
+        .tower-gradient-other {
+            background: linear-gradient(180deg, #4b5563 0%, #1f2937 100%);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        .sparkle-animation {
+            animation: pulse 2s infinite alternate;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.05); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen bg-brand-bgDark antialiased text-neutral-200">
+
+    <!-- Canvas fixo dedicado para os confetes para evitar erros de criação automática em iframe sandbox -->
+    <canvas id="confetti-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-[9999]"></canvas>
+
+    <!-- Efeito luminoso de topo -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[150px] bg-brand-orange/10 blur-[100px] pointer-events-none rounded-full"></div>
+
+    <!-- Cabeçalho -->
+    <header class="border-b border-brand-borderDark bg-brand-bgDark/80 backdrop-blur-md sticky top-0 z-50 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2 bg-brand-orange/10 rounded-xl border border-brand-orange/30">
+                    <i data-lucide="zap" class="w-7 h-7 text-brand-orange"></i>
+                </div>
+                <div>
+                    <h2 class="text-xs font-semibold tracking-widest text-brand-orange uppercase">Parceria de Sucesso</h2>
+                    <h1 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                        424 Veículos <span class="text-neutral-500 font-normal">|</span> Vitrine G30
+                    </h1>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+                    Operação Ativa (Pacote Prata)
+                </span>
+                <button onclick="triggerConfetti()" class="flex items-center gap-2 px-4 py-2 bg-brand-orange hover:bg-brand-lightOrange text-black font-extrabold text-sm rounded-lg transition-all transform hover:scale-[1.03] shadow-lg shadow-brand-orange/20">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i> Soltar Confetes
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        
+        <!-- BANNER DE PARABÉNS (HERO) com TÍTULO TOTALMENTE LARANJA -->
+        <div class="relative overflow-hidden rounded-3xl border border-brand-orange/40 bg-gradient-to-r from-neutral-950 via-brand-cardDark to-neutral-950 p-8 sm:p-10 shadow-2xl">
+            <!-- Elementos decorativos de fundo -->
+            <div class="absolute -right-16 -bottom-16 w-64 h-64 bg-brand-orange/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute top-4 right-4 flex gap-1 text-brand-orange/40">
+                <i data-lucide="sparkles" class="w-6 h-6 animate-pulse"></i>
+            </div>
+
+            <div class="relative z-10 max-w-4xl space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-brand-orange/10 text-brand-orange border border-brand-orange/20">
+                    <i data-lucide="trophy" class="w-3.5 h-3.5"></i> MARCO ALCANÇADO
+                </div>
+                <!-- Alterado para cor laranja em todo o título conforme instruído -->
+                <h1 class="text-3xl sm:text-5xl font-black text-brand-orange leading-tight">
+                    Parabéns 424 Veículos pelo primeiro impacto alcançado pelas 2 placas vendidas!
+                </h1>
+                <p class="text-neutral-400 text-base sm:text-lg max-w-2xl">
+                    Com menos de 30 dias de parceria (29 dias de negócio ativo), a equipa da Mariana e do Danilo Lages alcançou resultados recordes utilizando a estratégia de rotação inteligente da Vitrine G30.
+                </p>
+            </div>
+        </div>
+
+        <!-- INDICADORES CHAVE (METRICS) -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <!-- Faturação Total -->
+            <div class="bg-brand-cardDark border border-brand-borderDark p-6 rounded-2xl relative overflow-hidden group hover:border-brand-orange/50 transition-all">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-brand-orange/5 rounded-bl-full transition-all group-hover:bg-brand-orange/10"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-neutral-400 text-sm font-medium">Faturamento Gerado</span>
+                    <div class="p-2 bg-brand-orange/10 rounded-lg text-brand-orange">
+                        <i data-lucide="dollar-sign" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <h3 class="text-3xl font-extrabold text-white">R$ 79.500,00</h3>
+                <p class="text-xs text-neutral-400 mt-2">Valor acumulado das duas primeiras placas</p>
+            </div>
+
+            <!-- Tempo Recorde -->
+            <div class="bg-brand-cardDark border border-brand-borderDark p-6 rounded-2xl relative overflow-hidden group hover:border-brand-orange/50 transition-all">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-brand-orange/5 rounded-bl-full transition-all group-hover:bg-brand-orange/10"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-neutral-400 text-sm font-medium">Tempo de Venda Recorde</span>
+                    <div class="p-2 bg-brand-orange/10 rounded-lg text-brand-orange">
+                        <i data-lucide="timer" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <h3 class="text-3xl font-extrabold text-white">2h 34min</h3>
+                <p class="text-xs text-neutral-400 mt-2">Alcançado com a BMW 116i</p>
+            </div>
+
+            <!-- Rotação Média -->
+            <div class="bg-brand-cardDark border border-brand-borderDark p-6 rounded-2xl relative overflow-hidden group hover:border-brand-orange/50 transition-all">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-brand-orange/5 rounded-bl-full transition-all group-hover:bg-brand-orange/10"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-neutral-400 text-sm font-medium">Média de Rotação G30</span>
+                    <div class="p-2 bg-brand-orange/10 rounded-lg text-brand-orange">
+                        <i data-lucide="trending-up" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <h3 class="text-3xl font-extrabold text-white">&lt; 11 Horas</h3>
+                <p class="text-xs text-neutral-400 mt-2">Giro médio combinado das vendas</p>
+            </div>
+
+            <!-- Taxa de Conversão -->
+            <div class="bg-brand-cardDark border border-brand-borderDark p-6 rounded-2xl relative overflow-hidden group hover:border-brand-orange/50 transition-all">
+                <div class="absolute top-0 right-0 w-24 h-24 bg-brand-orange/5 rounded-bl-full transition-all group-hover:bg-brand-orange/10"></div>
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-neutral-400 text-sm font-medium">Taxa de Conversão</span>
+                    <div class="p-2 bg-brand-orange/10 rounded-lg text-brand-orange">
+                        <i data-lucide="percent" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <h3 class="text-3xl font-extrabold text-white">100%</h3>
+                <p class="text-xs text-neutral-400 mt-2">Dos anúncios do lote inicial vendidos</p>
+            </div>
+        </div>
+
+        <!-- GRÁFICO DE COMPARATIVO DE TORRES E DETALHES DE VENDAS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- Gráfico de Torres -->
+            <div class="lg:col-span-7 bg-brand-cardDark border border-brand-borderDark rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <i data-lucide="bar-chart-3" class="text-brand-orange w-5 h-5"></i>
+                                Comparativo de Velocidade de Giro
+                            </h3>
+                            <p class="text-xs text-neutral-400">Tempo médio que o veículo leva para ser vendido (em Dias)</p>
+                        </div>
+                        <span class="text-[10px] uppercase font-semibold text-brand-orange bg-brand-orange/10 px-2 py-1 rounded">Tempo é Dinheiro</span>
+                    </div>
+
+                    <!-- Gráfico com Linhas de Fundo -->
+                    <div class="grid grid-cols-3 gap-6 h-[280px] items-end pt-4 pb-2 border-b border-brand-borderDark relative">
+                        
+                        <div class="absolute inset-x-0 top-0 h-full flex flex-col justify-between pointer-events-none opacity-10">
+                            <div class="border-t border-white w-full"></div>
+                            <div class="border-t border-white w-full"></div>
+                            <div class="border-t border-white w-full"></div>
+                            <div class="border-t border-white w-full"></div>
+                        </div>
+
+                        <!-- Torre 1: Vitrine G30 -->
+                        <div class="flex flex-col items-center h-full justify-end group z-10">
+                            <div class="text-xs font-bold text-brand-orange mb-2 group-hover:scale-110 transition-all">~0,4 Dia</div>
+                            <div class="w-16 sm:w-20 rounded-t-lg tower-gradient-g30 transition-all duration-1000 origin-bottom animate-pulse" style="height: 10%;"></div>
+                            <span class="text-xs font-semibold text-white mt-3 text-center">Vitrine G30</span>
+                            <span class="text-[10px] text-brand-orange font-bold">Rápido e Eficiente</span>
+                        </div>
+
+                        <!-- Torre 2: Outras Plataformas -->
+                        <div class="flex flex-col items-center h-full justify-end group z-10">
+                            <div class="text-xs font-medium text-neutral-400 mb-2">45 Dias</div>
+                            <div class="w-16 sm:w-20 rounded-t-lg tower-gradient-other transition-all duration-1000 origin-bottom" style="height: 55%;"></div>
+                            <span class="text-xs font-semibold text-neutral-400 mt-3 text-center">Outros Portais</span>
+                            <span class="text-[10px] text-neutral-500">Média de mercado</span>
+                        </div>
+
+                        <!-- Torre 3: Portais Tradicionais -->
+                        <div class="flex flex-col items-center h-full justify-end group z-10">
+                            <div class="text-xs font-medium text-neutral-400 mb-2">90 Dias</div>
+                            <div class="w-16 sm:w-20 rounded-t-lg bg-gradient-to-t from-neutral-900 to-neutral-700 hover:to-neutral-600 transition-all duration-1000 origin-bottom" style="height: 100%;"></div>
+                            <span class="text-xs font-semibold text-neutral-400 mt-3 text-center">Mídias Físicas</span>
+                            <span class="text-[10px] text-neutral-500">Giro Lento</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-brand-borderDark/50 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+                    <span class="text-neutral-400 flex items-center gap-1">
+                        <i data-lucide="info" class="w-4 h-4 text-brand-orange"></i>
+                        A Vitrine G30 vende em média <strong>90 vezes mais rápido</strong> que os canais tradicionais.
+                    </span>
+                    <div class="flex gap-2">
+                        <span class="px-2 py-1 bg-brand-orange/20 text-brand-orange rounded font-bold">Giro Recorde</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cartões de Detalhes dos Carros com as Fotos Reais e Destaques -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                
+                <!-- Ford Focus (Placa FIP9306) -->
+                <div class="bg-brand-cardDark border-2 border-brand-orange/50 rounded-2xl overflow-hidden group hover:border-brand-orange transition-all flex flex-col shadow-lg shadow-brand-orange/10">
+                    <!-- Foto real do Focus -->
+                    <div class="h-44 overflow-hidden relative bg-neutral-900">
+                        <img src="focus.jpeg" alt="Ford Focus Cinzento Vendido" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute top-3 left-3 bg-brand-orange text-black px-2.5 py-1 rounded-full text-[10px] font-black tracking-wider flex items-center gap-1 shadow-lg">
+                            <i data-lucide="camera" class="w-3.5 h-3.5"></i> VEÍCULO REAL VENDIDO
+                        </div>
+                        <div class="absolute top-3 right-3 flex items-center gap-1.5 bg-green-500/95 backdrop-blur-sm text-white px-2.5 py-1 rounded-full text-xs font-bold shadow-lg">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> VENDIDO
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-brand-cardDark to-transparent h-12"></div>
+                    </div>
+                    
+                    <div class="p-6 pt-2">
+                        <h4 class="text-xs uppercase tracking-wider text-neutral-500 font-bold mb-1">PLACA FIP9306</h4>
+                        <h3 class="text-lg font-extrabold text-white">FOCUS 2.0 GLX 16V FLEX</h3>
+                        <p class="text-xs text-neutral-400">Manual (2012/2013)</p>
+
+                        <div class="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-brand-borderDark/40">
+                            <div>
+                                <span class="block text-[10px] uppercase text-neutral-500 font-bold">Valor de Venda</span>
+                                <span class="text-base font-black text-brand-orange">R$ 33.500,00</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase text-neutral-500 font-bold">Tempo de Anúncio</span>
+                                <span class="text-base font-black text-white flex items-center gap-1">
+                                    18h 43m <i data-lucide="zap" class="w-3.5 h-3.5 text-brand-orange animate-bounce"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="mt-3 text-[11px] text-neutral-400 bg-neutral-900/60 p-2.5 rounded-lg border border-brand-borderDark/30">
+                            <strong>Anunciado:</strong> 06/07/2026 às 14:31h <br>
+                            <strong>Vendido:</strong> 07/07/2026 às 09:14h
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BMW 116i (Placa OPA1J91) -->
+                <div class="bg-brand-cardDark border-2 border-brand-orange/50 rounded-2xl overflow-hidden group hover:border-brand-orange transition-all flex flex-col shadow-lg shadow-brand-orange/10">
+                    <!-- Foto real da BMW -->
+                    <div class="h-44 overflow-hidden relative bg-neutral-900">
+                        <img src="bmw.jpeg" alt="BMW 116i Branca Vendida" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-500">
+                        <div class="absolute top-3 left-3 bg-brand-orange text-black px-2.5 py-1 rounded-full text-[10px] font-black tracking-wider flex items-center gap-1 shadow-lg">
+                            <i data-lucide="camera" class="w-3.5 h-3.5"></i> VEÍCULO REAL VENDIDO
+                        </div>
+                        <div class="absolute top-3 right-3 flex items-center gap-1.5 bg-green-500/95 backdrop-blur-sm text-white px-2.5 py-1 rounded-full text-xs font-bold shadow-lg">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> VENDIDO
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-brand-cardDark to-transparent h-12"></div>
+                    </div>
+
+                    <div class="p-6 pt-2">
+                        <h4 class="text-xs uppercase tracking-wider text-neutral-500 font-bold mb-1">PLACA OPA1J91</h4>
+                        <h3 class="text-lg font-extrabold text-white">116I 1.6 1A11 16V TURBO</h3>
+                        <p class="text-xs text-neutral-400">Gasolina 4P Automático</p>
+
+                        <div class="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-brand-borderDark/40">
+                            <div>
+                                <span class="block text-[10px] uppercase text-neutral-500 font-bold">Valor de Venda</span>
+                                <span class="text-base font-black text-brand-orange">R$ 46.000,00</span>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] uppercase text-neutral-500 font-bold">Tempo de Anúncio</span>
+                                <span class="text-base font-black text-white flex items-center gap-1">
+                                    2h 34m <i data-lucide="zap" class="w-3.5 h-3.5 text-brand-orange animate-bounce"></i>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="mt-3 text-[11px] text-neutral-400 bg-neutral-900/60 p-2.5 rounded-lg border border-brand-borderDark/30">
+                            <strong>Anunciado:</strong> 08/07/2026 às 09:11h <br>
+                            <strong>Vendido:</strong> 08/07/2026 às 11:45h no mesmo dia!
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- SIMULADOR INTERATIVO DE PRECIFICAÇÃO ABAIXO DA TABELA FIPE -->
+        <div class="bg-brand-cardDark border border-brand-borderDark rounded-2xl p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                        <i data-lucide="gauge" class="text-brand-orange w-5 h-5"></i>
+                        A Regra de Ouro do Giro Rápido
+                    </h3>
+                    <p class="text-xs text-neutral-400">Compreenda a importância de precificar com inteligência para liquidar o estoque rapidamente</p>
+                </div>
+                <div class="px-3 py-1.5 bg-yellow-500/10 text-yellow-400 rounded-lg border border-yellow-500/20 text-xs font-semibold flex items-center gap-1.5">
+                    <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> Estratégia de Margem Saudável
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Controlos Interativos -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-neutral-900 p-5 rounded-xl border border-brand-borderDark space-y-4">
+                        <div class="flex justify-between items-center">
+                            <label class="text-sm font-semibold text-white">Desconto abaixo da Tabela FIPE</label>
+                            <span id="discountBadge" class="text-brand-orange font-bold text-base bg-brand-orange/10 px-2 py-0.5 rounded">7%</span>
+                        </div>
+                        
+                        <!-- Slider -->
+                        <input id="fipeSlider" type="range" min="0" max="15" value="7" 
+                               class="w-full h-2 bg-neutral-800 rounded-lg appearance-none cursor-pointer accent-brand-orange focus:outline-none">
+                        
+                        <div class="flex justify-between text-[10px] text-neutral-500 font-bold">
+                            <span>PREÇO CHEIO (FIPE)</span>
+                            <span>MÉDIO (-7%)</span>
+                            <span>SUPER REPASSE (-15%)</span>
+                        </div>
+                    </div>
+
+                    <div class="text-xs text-neutral-400 space-y-2">
+                        <p class="flex items-start gap-1.5">
+                            <i data-lucide="check" class="text-brand-orange w-4 h-4 shrink-0"></i>
+                            <span>Carros anunciados ligeiramente abaixo da FIPE captam até 4 vezes mais visualizações e propostas de imediato.</span>
+                        </p>
+                        <p class="flex items-start gap-1.5">
+                            <i data-lucide="check" class="text-brand-orange w-4 h-4 shrink-0"></i>
+                            <span>A 424 Veículos utilizou esta estratégia com enorme sucesso, permitindo uma venda recorde no primeiro contacto.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Painel de Resultados do Simulador -->
+                <div class="lg:col-span-7 bg-neutral-900/50 p-6 rounded-2xl border border-brand-borderDark/80 flex flex-col sm:flex-row items-center justify-around gap-6">
+                    <!-- Tempo Estimado de Venda -->
+                    <div class="text-center space-y-1">
+                        <span class="text-neutral-400 text-xs font-semibold uppercase tracking-wider block">Tempo de Venda Esperado</span>
+                        <div class="h-16 flex items-center justify-center">
+                            <span id="expectedTime" class="text-3xl sm:text-4xl font-black text-brand-orange transition-all">Sob Consulta</span>
+                        </div>
+                        <p class="text-[10px] text-neutral-500">Estimativa baseada em transações reais</p>
+                    </div>
+
+                    <!-- Divisor -->
+                    <div class="hidden sm:block w-px h-16 bg-brand-borderDark"></div>
+
+                    <!-- Índice de Liquidez -->
+                    <div class="text-center space-y-1">
+                        <span class="text-neutral-400 text-xs font-semibold uppercase tracking-wider block">Índice de Liquidez</span>
+                        <div class="h-16 flex items-center justify-center">
+                            <div class="flex items-center gap-1 justify-center">
+                                <span id="liquidityPercent" class="text-3xl sm:text-4xl font-black text-white">85%</span>
+                            </div>
+                        </div>
+                        <span id="liquidityLabel" class="text-[11px] font-bold text-green-400 px-2.5 py-0.5 rounded bg-green-500/10 border border-green-500/20">Excelente Liquidez</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PIPELINE & INFORMAÇÕES ADICIONAIS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Atividades Recentes e Próximas Placas -->
+            <div class="bg-brand-cardDark border border-brand-borderDark rounded-2xl p-6">
+                <h3 class="text-lg font-bold text-white flex items-center gap-2 mb-4">
+                    <i data-lucide="activity" class="text-brand-orange w-5 h-5"></i>
+                    Notas e Próximas Atividades
+                </h3>
+                <div class="space-y-4">
+                    <!-- Atividade 1 -->
+                    <div class="flex gap-3 items-start p-3 rounded-lg bg-neutral-900 border border-brand-borderDark">
+                        <div class="p-1.5 bg-brand-orange/20 text-brand-orange rounded-md mt-0.5">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-white">Novos Anúncios em Julho</h4>
+                            <p class="text-xs text-neutral-400">Preparados para publicação:</p>
+                            <div class="flex flex-wrap gap-1.5 mt-2">
+                                <span class="text-[10px] px-2 py-0.5 bg-brand-borderDark rounded text-neutral-300">OLO1583 CRUZE 1.8</span>
+                                <span class="text-[10px] px-2 py-0.5 bg-brand-borderDark rounded text-neutral-300">RUK4I44 SPIN 1.8</span>
+                                <span class="text-[10px] px-2 py-0.5 bg-brand-orange/10 text-brand-orange rounded border border-brand-orange/20">PVR2J10 MONTANA LTZ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Atividade 2 -->
+                    <div class="flex gap-3 items-start p-3 rounded-lg bg-neutral-900 border border-brand-borderDark">
+                        <div class="p-1.5 bg-brand-orange/20 text-brand-orange rounded-md mt-0.5">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-semibold text-white">Negociação Especial em Curso</h4>
+                            <p class="text-xs text-neutral-400">A alinhar com o Guga taxas especiais para que o Danilo consiga anunciar um lote alargado de 10 viaturas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ficha de Organização -->
+            <div class="bg-brand-cardDark border border-brand-borderDark rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <h3 class="text-lg font-bold text-white flex items-center gap-2 mb-4">
+                        <i data-lucide="user" class="text-brand-orange w-5 h-5"></i>
+                        Dados da Organização
+                    </h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-neutral-900 p-3 rounded-lg border border-brand-borderDark">
+                            <span class="text-[10px] text-neutral-500 font-bold block uppercase">Cliente</span>
+                            <span class="text-sm font-semibold text-white">Danilo de Miranda Lages</span>
+                        </div>
+                        <div class="bg-neutral-900 p-3 rounded-lg border border-brand-borderDark">
+                            <span class="text-[10px] text-neutral-500 font-bold block uppercase">Empresa / Loja</span>
+                            <span class="text-sm font-semibold text-white">424 Veículos</span>
+                        </div>
+                        <div class="bg-neutral-900 p-3 rounded-lg border border-brand-borderDark">
+                            <span class="text-[10px] text-neutral-500 font-bold block uppercase">Contacto Telefónico</span>
+                            <span class="text-sm font-semibold text-white">(31) 98760-8040</span>
+                        </div>
+                        <div class="bg-neutral-900 p-3 rounded-lg border border-brand-borderDark">
+                            <span class="text-[10px] text-neutral-500 font-bold block uppercase">Instagram</span>
+                            <a href="https://www.instagram.com/424veiculos" target="_blank" class="text-sm font-semibold text-brand-orange hover:underline flex items-center gap-1">
+                                @424veiculos <i data-lucide="external-link" class="w-3 h-3"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-brand-borderDark/40 flex items-center justify-between text-xs text-neutral-400">
+                    <span>Onboarding Manager: <strong>Mariana</strong></span>
+                    <span>Parceria desde: 10 de Junho, 2026</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="border-t border-brand-borderDark bg-black/50 py-6 mt-12 text-center text-xs text-neutral-500">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>© 2026 Vitrine G30. Todos os direitos reservados. Resultados baseados em transações reais.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-white transition-all">Termos de Uso</a>
+                <a href="#" class="hover:text-white transition-all">Política de Privacidade</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Ícones, Confetes e Simulador -->
+    <script>
+        // Inicialização de Ícones Lucide
+        try {
+            lucide.createIcons();
+        } catch (e) {
+            console.warn("Erro ao carregar ícones Lucide:", e);
+        }
+
+        // Instanciação segura de Confetes vinculada ao canvas físico estático
+        let myConfetti;
+        try {
+            const confettiCanvas = document.getElementById('confetti-canvas');
+            if (confettiCanvas) {
+                myConfetti = confetti.create(confettiCanvas, {
+                    resize: true,
+                    useWorker: false
+                });
+            }
+        } catch (e) {
+            console.error("Não foi possível inicializar o canvas de confetes:", e);
+        }
+
+        // Função de Confetes Segura
+        function triggerConfetti() {
+            if (!myConfetti) return;
+            
+            try {
+                const duration = 3 * 1000;
+                const end = Date.now() + duration;
+
+                (function frame() {
+                    try {
+                        myConfetti({
+                            particleCount: 5,
+                            angle: 60,
+                            spread: 55,
+                            origin: { x: 0 },
+                            colors: ['#FF6600', '#FFFFFF', '#FF8533', '#FFA366']
+                        });
+                        myConfetti({
+                            particleCount: 5,
+                            angle: 120,
+                            spread: 55,
+                            origin: { x: 1 },
+                            colors: ['#FF6600', '#FFFFFF', '#FF8533', '#FFA366']
+                        });
+
+                        if (Date.now() < end) {
+                            requestAnimationFrame(frame);
+                        }
+                    } catch (err) {
+                        // Silencia erros de animação internos do iframe
+                    }
+                }());
+            } catch (e) {
+                // Silencia falhas no disparo
+            }
+        }
+
+        // Executar confetes ao carregar a página de forma segura
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                triggerConfetti();
+            }, 600);
+        });
+
+        // Lógica do Simulador Interativo FIPE
+        const slider = document.getElementById('fipeSlider');
+        const discountBadge = document.getElementById('discountBadge');
+        const expectedTime = document.getElementById('expectedTime');
+        const liquidityPercent = document.getElementById('liquidityPercent');
+        const liquidityLabel = document.getElementById('liquidityLabel');
+
+        function updateSimulation(discount) {
+            discountBadge.innerText = `${discount}%`;
+
+            let timeText = "";
+            let score = 0;
+            let statusText = "";
+            let statusColorClass = "";
+
+            if (discount === 0) {
+                timeText = "45 a 90 Dias";
+                score = 15;
+                statusText = "Giro Lento (Sem Vantagem)";
+                statusColorClass = "text-red-400 bg-red-500/10 border-red-500/20";
+            } else if (discount > 0 && discount <= 3) {
+                timeText = "20 a 30 Dias";
+                score = 45;
+                statusText = "Giro Regular";
+                statusColorClass = "text-yellow-400 bg-yellow-500/10 border-yellow-500/20";
+            } else if (discount > 3 && discount <= 6) {
+                timeText = "7 a 15 Dias";
+                score = 70;
+                statusText = "Alta Liquidez";
+                statusColorClass = "text-amber-400 bg-amber-500/10 border-amber-500/20";
+            } else if (discount > 6 && discount <= 10) {
+                timeText = "Menos de 24 Horas";
+                score = 95;
+                statusText = "Super Liquidez (Caso G30!)";
+                statusColorClass = "text-green-400 bg-green-500/10 border-green-500/20";
+            } else {
+                timeText = "Menos de 3 Horas";
+                score = 99;
+                statusText = "Liquidez Instantânea";
+                statusColorClass = "text-emerald-400 bg-emerald-500/10 border-emerald-500/20";
+            }
+
+            expectedTime.innerText = timeText;
+            liquidityPercent.innerText = `${score}%`;
+            liquidityLabel.innerText = statusText;
+            liquidityLabel.className = `text-[11px] font-bold px-2.5 py-0.5 rounded border ${statusColorClass}`;
+        }
+
+        slider.addEventListener('input', (e) => {
+            updateSimulation(parseInt(e.target.value));
+        });
+
+        // Configuração inicial padrão do simulador
+        updateSimulation(7);
+    </script>
+</body>
+</html>
